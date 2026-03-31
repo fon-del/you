@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Абзацы и кнопка</title>
+</head>
+<body>
+
+<p>Абзац 1</p>
+<p>Абзац 2</p>
+<p>Абзац 3</p>
+
+<button id="addExclamation">Добавить "!"</button>
+
+<script>
+    // Получаем все абзацы
+    const paragraphs = document.querySelectorAll('p');
+    
+    // Создаем Set для хранения уникальных абзацев
+    const clickedParagraphs = new Set();
+
+    // Отслеживаем клики на абзацах
+    paragraphs.forEach(p => {
+        p.addEventListener('click', () => {
+            clickedParagraphs.add(p); // Set не добавит дубликат
+            p.style.backgroundColor = '#f0f0f0'; // например, для наглядности
+        });
+    });
+
+    // Обработчик кнопки
+    const button = document.getElementById('addExclamation');
+    button.addEventListener('click', () => {
+        clickedParagraphs.forEach(p => {
+            p.textContent += '!';
+        });
+    });
+</script>
+
+</body>
+</html>
